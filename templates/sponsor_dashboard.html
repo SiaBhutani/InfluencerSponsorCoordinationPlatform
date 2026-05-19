@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Sponsor Dashboard</title>
+</head>
+<body>
+    <div id="container">
+        <div id="panel">
+          <nav class="navbar navbar-expand-lg navbar-light" id="navbar" style="background-color: rgb(115, 115, 235);">
+            <div class="container-fluid">
+              <label>Sponsor Dashboard</label>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/sprofile/{{id}}">Profile</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/active_campaigns/{{id}}">Campaigns</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/s_find/{{id}}">Find</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/srequest/{{id}}">Requests</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/logout">Logout</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+         
+          <h5>Welcome, {{name}}</h5>
+
+          <h5>Active campaigns</h5>
+          
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Start Date</th>
+                <th scope="col">End date</th>
+                <!-- <th scope="col">Influencer</th> -->
+              </tr>
+            </thead>
+            <tbody>
+              {%if campaigns%}
+              {%for key,value in campaigns.items()%}
+              <tr>
+                <th scope="row">{{key}}</th>
+                <td>{{value[0]}}</td>
+                <td>{{value[1]}}</td>
+                <td>{{value[2]}}</td>
+                <!-- <td>{{value[3]}}</td> -->
+              </tr>
+              {%endfor%}
+            </tbody>
+            </table>
+            {% else %}
+            <p style="margin: 20px;">No actice campaigns found.</p>
+            {%endif%}
+
+           
+        </div>
+    </div>
+</body>
+</html>

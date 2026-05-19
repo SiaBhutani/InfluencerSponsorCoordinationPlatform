@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Login page</title>
+</head>
+<body>
+    <div id="container" style="display: flex;">
+        <!-- <div id="panel"> -->
+          <div id="sidebar" style="margin-right: 0;">
+          </div>
+            <div id="input-form" style="margin-left: 0;">
+              <center><h2>Login</h2></center>
+            <form action="/" method="POST">
+                <div class="mb-3">
+                  <label for="username" class="form-label">User Name</label>
+                  <input type="text" class="form-control" name="uname" id="username" aria-describedby="userHelp">
+                  <div id="userHelp" class="form-text">We'll never share your username with anyone else.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="pwd" class="form-label">Password</label>
+                  <input type="password" name="pwd" class="form-control" id="pwd">
+                </div>
+                <button class="btn-lg" type="submit" style="width: 560px;">Login</button><br><br>
+                {%if validate==0%}
+                <div class="alert alert-danger" role="alert">
+                  Invalid username or password
+                </div>
+                {%endif%}
+                <hr>
+                <center><p>Don't have an account?</p></center><br>
+                <div class="d-grid gap-2 col-6">
+                  <a href="/iregister">
+                  <button  class="btn-lg" type="button" style="width: 560px;">Influencer Register</button>
+                  </a>
+                  <a href="/sregister">
+                  <button  class="btn-lg" type="button" style="width: 560px;">Sponsor Register</button>
+                  </a>
+                </div>
+              </form>
+            </div>
+        <!-- </div> -->
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <div id="container">
+        <div id="panel">
+          <nav class="navbar navbar-expand-lg navbar-light" id="navbar" style="background-color: rgb(115, 115, 235);">
+            <div class="container-fluid">
+              <label>Admin Dashboard</label>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/stats">Profile</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/users">Users</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/logout">Logout</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+         
+          <h5>Users</h5>
+
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th scope="col">Username</th>
+                <th scope="col">Email</th>
+                <th scope="col">Role</th>
+                
+                <th scope="col">
+                    Action
+                </th>
+                <th scope="col">
+                    Status
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {%for sponsor in sponsors%}
+              <tr>
+                <!-- <th scope="row">{{key}}</th> -->
+                <td>{{sponsor.user_name}}</td>
+                <td>{{sponsor.email}}</td>
+                <td>Sponsor</td>
+                <td scope="col">
+                    {%if sponsor.flagged==0%}
+                    <form action="/s_flag/{{sponsor.id}}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-warning" data-bs-toggle="modal" 
+                    data-bs-target="#requestModal-{{ sponsor.id }}">
+                        Flag
+                    </button>
+                    </form>
+                    {%else%}
+                    <form action="/s_unflag/{{sponsor.id}}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-warning" data-bs-toggle="modal" 
+                    data-bs-target="#requestModal-{{ sponsor.id }}">
+                        UnFlag
+                    </button>
+                    </form>
+                    {%endif%}
+                    <form action="/s_delete/{{sponsor.id}}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-danger">
+                            Delete
+                        </button>
+                        </form>
+                    <!-- <button type="button" class="btn btn-danger">Reject</button> -->
+                </td>
+                <td>
+                    {%if sponsor.flagged==1%}
+                    <button type="button" style="background-color:yellow;height:30px;width:85px;
+                        border-radius:20px;color: black;font-size: 12px;font-weight: bold;">
+                        Flagged</button>
+                    {%endif%}
+                </td>
+               
+              </tr>
+            {%endfor%}
+            {%for influencer in influencers%}
+              <tr>
+                <!-- <th scope="row">{{key}}</th> -->
+                <td>{{influencer.user_name}}</td>
+                <td>{{influencer.email}}</td>
+                <td>Influencer</td>
+                <td scope="col">
+                    {%if influencer.flagged==0%}
+                    <form action="/i_flag/{{influencer.id}}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-warning">
+                        Flag
+                    </button>
+                    </form>
+                    {%else%}
+                    <form action="/i_unflag/{{influencer.id}}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-warning">
+                        UnFlag
+                    </button>
+                    </form>
+                    {%endif%}
+                    <form action="/i_delete/{{influencer.id}}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">
+                        Delete
+                    </button>
+                    </form>
+                    </td>
+                    <td>
+                        {%if influencer.flagged==1%}
+                        <button type="button" style="background-color:yellow;height:30px;width:85px;
+                            border-radius:20px;color: black;font-size: 12px;font-weight: bold;">
+                            Flagged</button>
+                        {%endif%}
+                    </td>
+                
+              </tr>
+            {%endfor%}
+            </tbody>
+            </table>
+        </div>
+    </div>
+
+        <div class="modal fade" id="c_viewModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Delete Campaign?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+      
+              <div class="modal-body">
+                  <div class="mb-3">
+                      <label for="name" class="form-label">Name</label>
+                      <input type="text" class="form-control" name="name" id="name" aria-describedby="userHelp" readonly>
+                    </div>
+      
+                    <div class="mb-3">
+                      <label for="description" class="form-label">Description</label>
+                      <textarea class="form-control" name="description" id="description" rows="4" readonly></textarea>
+                    </div>
+      
+                    <div class="mb-3">
+                      <label for="start_date" class="form-label">Start Date</label>
+                      <input type="date" class="form-control" name="start_date" id="start_date" aria-describedby="userHelp" readonly>
+                    </div>
+      
+                    <div class="mb-3">
+                      <label for="end_date" class="form-label">End Date</label>
+                      <input type="date" class="form-control" name="end_date" id="end_date" aria-describedby="userHelp" readonly>
+                    </div>
+      
+                    <div class="mb-3">
+                      <label for="budget" class="form-label">Budget</label>
+                      <input type="text" class="form-control" name="budget" id="budget" aria-describedby="userHelp" readonly>
+                    </div>
+      
+                    <div class="mb-3">
+                      <label for="visibility" class="form-label">Visibility</label>
+                      <input type="text" class="form-control" name="visibility" id="visibility" aria-describedby="userHelp" readonly>
+                    </div>
+      
+              </div>
+            </div>
+          </div>
+        </div>
+    
+</body>
+</html>

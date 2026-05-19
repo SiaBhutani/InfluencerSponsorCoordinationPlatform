@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Influencer Dashboard</title>
+</head>
+<body>
+    <div id="container">
+        <div id="panel">
+          <nav class="navbar navbar-expand-lg navbar-light" id="navbar" style="background-color: rgb(115, 115, 235);">
+            <div class="container-fluid">
+              <label>Influencer Dashboard</label>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/iprofile/{{id}}">Profile</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/irequest/{{id}}">Requests</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/i_find/{{id}}">Find</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/logout">Logout</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+         
+
+          <h5>Search Campaigns</h5>
+          <form action="/i_find/{{id}}" method="POST">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" name="name" class="form-control" id="name">
+              </div>
+              <!-- <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <input type="text" name="category" class="form-control" id="category">
+              </div> -->
+              <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+
+          {%if campaigns%}
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th scope="col">Campaign</th>
+                <th scope="col">Sponsor Name</th>
+                <th scope="col">Payment</th>
+                <th scope="col">
+                    Action
+                </th>
+                <th scope="col">
+                    Status
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {%for campaign in campaigns%}
+              <tr>
+                <!-- <th scope="row">{{key}}</th> -->
+                <td>{{campaign.name}}</td>
+                <td>{{campaign.sponsor.full_name}}</td>
+                <td>{{campaign.budget}}</td>
+                <td scope="col">
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" 
+                    data-bs-target="#requestModal-{{ campaign.id }}">
+                        Send Request
+                    </button>
+                    <!-- <button type="button" class="btn btn-danger">Reject</button> -->
+                </td>
+                <td>
+                {% set status = status_dict[campaign.id] if campaign.id in status_dict else 0 %}
+                {%if status == 1%}
+                <button type="button" class="btn btn-warning" style="height:40px;width:85px;
+                        border-radius:20px;">
+                    Pending
+                </button>
+                {%elif status == 2%}
+                <button type="button" class="btn btn-success" style="height:40px;width:85px;
+                        border-radius:20px;">
+                        Accepted
+                    </button>
+                {%elif status == 3%}
+                <button type="button" class="btn btn-danger" style="height:40px;width:85px;
+                border-radius:20px;">
+                        Rejected
+                    </button>
+                {%else%}
+                
+                {%endif%}
+            </td>
+              </tr>
+              {%endfor%}
+            </tbody>
+            </table>
+            {% else %}
+        
+            {%endif%}
+        </div>
+    </div>
+    {%if campaigns%}
+    {% for campaign in campaigns %}
+    <form action="/ad_request/{{id}}/{{campaign.id}}" method="POST">
+        <div class="modal fade" id="requestModal-{{ campaign.id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Send Request</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+    
+
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="message-{{ campaign.id }}" class="form-label">Message</label>
+                            <textarea class="form-control" name="message-{{ campaign.id }}" id="message" rows="4"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    {% endfor %}
+    {%endif%}
+</body>
+</html>
